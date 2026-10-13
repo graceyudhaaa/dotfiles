@@ -2,6 +2,11 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
+# Source the user's environment variables if the file exists
+if [ -f ~/.env.sh ]; then
+    source ~/.env.sh
+fi
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -9,6 +14,7 @@ case $- in
 esac
 
 export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/.local/pass-install/usr/bin:$PATH"
 
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options

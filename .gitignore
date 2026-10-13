@@ -30,6 +30,7 @@ wallpaper/Pictures/walls/*
 wallpaper/.config/wallpaper/current
 !wallpaper/.config/wallpaper/.gitkeep
 
+*.env*
 
 # Track only the explicit portable Hermes files; credentials and runtime state
 # under this package remain ignored by default.
