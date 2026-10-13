@@ -118,7 +118,7 @@ sudo apt install -y \
 5. **Optional: remove symlinks later** with Stow's delete mode:
 
    ```sh
-   stow -D --target="$HOME" bash fish polybar sxhkd rofi mpv starship autostart picom
+   stow -D --target="$HOME" bash fish polybar sxhkd rofi mpv starship autostart picom hermes
    ```
 
 ---
@@ -129,7 +129,7 @@ sudo apt install -y \
 - Some files (like `.desktop` in autostart) require absolute paths; update these if your username or directory changes.
 - Review and edit scripts in `.local/bin/` as needed for your workflow.
 - If you add new configs, mirror the directory structure for Stow.
-- The `stow-all.sh` script currently stows: `autostart`, `bash`, `fish`, `kitty`, `mpv`, `picom`, `polybar`, `rofi`, `starship`, `sxhkd`, `wallpaper`, and `dunst`.
+- The `stow-all.sh` script currently stows: `autostart`, `bash`, `fish`, `kitty`, `mpv`, `picom`, `polybar`, `rofi`, `starship`, `sxhkd`, `wallpaper`, `dunst`, and `hermes`.
 
 ---
 
@@ -139,5 +139,23 @@ sudo apt install -y \
 - Only install external tools from their official sources.
 - Ensure your dotfiles and scripts are not world-writable.
 - If you accidentally share copyrighted material, remove it immediately.
+
+## Hermes Agent
+
+The `hermes` Stow package links the shared Hermes settings and portable profile
+prompt files from `hermes/.hermes/` into `~/.hermes/`. Install it by itself with
+`stow --target="$HOME" hermes`, or include it when running `./stow-all.sh`.
+If Hermes already created any destination files or skill directories on a new
+device, move them to a local backup first; Stow intentionally refuses to
+overwrite existing files.
+
+The complete skill trees are tracked for both the default setup and the
+`personal` profile, including skill assets and scripts. The profile-specific
+trees remain separate because their contents differ. Hermes credentials (`.env`,
+OAuth/auth files), databases, sessions, logs, Hub downloads, curator backups,
+and other runtime state stay local to each device. Authenticate/configure
+secrets separately on each device. Config paths that refer to the home directory
+use Hermes' `${HOME}` variable expansion. Use `hermes profile use personal` to
+select the profile on a device.
 
 ---

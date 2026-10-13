@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "integration": "hermes",
+  "entries": {
+    "caveman": {
+      "installedDigest": "5ce92fe941deb07c363dc49813e4e269a22160b2db9a68e6c422968d6740c8bd"
+    },
+    "ultracave": {
+      "installedDigest": "a91d00bd4ff3cee63eea55550c4f8c0253683b8c46b79b65076b68e72f62b71b"
+    },
+    "megacave": {
+      "installedDigest": "a58099a29277e6eec2426835a341fe86a74f716d14cb2465013ca39e8a394954"
+    },
+    "caveman-commit": {
+      "installedDigest": "e488a12b9c86a24142af4f9467e3cb416b2e70a700b831893a8f229d1d7afcb5"
+    },
+    "caveman-review": {
+      "installedDigest": "19633b05c6be6b27c38f7a888e75d627a03e6563fdc05d38ed1162e375b0f287"
+    },
+    "caveman-help": {
+      "installedDigest": "470b46aa3c45b663f1fa145e9de1d0d574356c0ff5d59e3380153eff47da45b1"
+    },
+    "caveman-stats": {
+      "installedDigest": "efe8d4f6207132524221b53c0a23444768e39328b0382583504b6f673fd2956d"
+    },
+    "caveman-compress": {
+      "installedDigest": "6042113627e6dcd7791a9e602ba675b1e27a6c982f91070c0ea2ff4c9ac24224"
+    },
+    "cavecrew": {
+      "installedDigest": "cdf0cba87e5d0e7cfd7fc1564e82f42201dc125d362ddca7c4834da49cad75e8"
+    }
+  }
+}
