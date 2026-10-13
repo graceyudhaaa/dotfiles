@@ -29,3 +29,18 @@ wallpaper/Pictures/walls/*
 !wallpaper/Pictures/walls/meme.png
 wallpaper/.config/wallpaper/current
 !wallpaper/.config/wallpaper/.gitkeep
+
+
+# Track only the explicit portable Hermes files; credentials and runtime state
+# under this package remain ignored by default.
+/hermes/.hermes/*
+!/hermes/.hermes/config.yaml
+!/hermes/.hermes/SOUL.md
+!/hermes/.hermes/skills/
+!/hermes/.hermes/profiles/
+/hermes/.hermes/profiles/*
+!/hermes/.hermes/profiles/personal/
+/hermes/.hermes/profiles/personal/*
+!/hermes/.hermes/profiles/personal/config.yaml
+!/hermes/.hermes/profiles/personal/SOUL.md
+!/hermes/.hermes/profiles/personal/skills/

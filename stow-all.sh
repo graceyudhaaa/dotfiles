@@ -12,6 +12,7 @@ dirs=(
   sxhkd
   wallpaper
   dunst
+  hermes
 )
 for dir in "${dirs[@]}"; do
   stow --target="$HOME" "$dir"
