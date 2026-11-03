@@ -89,25 +89,10 @@ cargo test 2>&1 | tail -5
 go test ./... 2>&1 | tail -5
 ```
 
-**Linting and type checking** (run when installed; for `uv` projects, use an isolated `uvx` fallback rather than modifying the project environment):
+**Linting and type checking** (run only if installed):
 ```bash
-# Python — prefer project-declared tools, then PATH tools, then isolated uvx
-if uv run ruff --version >/dev/null 2>&1; then
-  uv run ruff check . 2>&1 | tail -10
-elif command -v ruff >/dev/null 2>&1; then
-  ruff check . 2>&1 | tail -10
-elif command -v uvx >/dev/null 2>&1; then
-  uvx --from ruff ruff check . 2>&1 | tail -10
-fi
-
-if uv run ty --version >/dev/null 2>&1; then
-  uv run ty check 2>&1 | tail -10
-elif command -v ty >/dev/null 2>&1; then
-  ty check 2>&1 | tail -10
-elif command -v uvx >/dev/null 2>&1; then
-  uvx ty check 2>&1 | tail -10
-fi
-
+# Python
+which ruff && ruff check . 2>&1 | tail -10
 which mypy && mypy . --ignore-missing-imports 2>&1 | tail -10
 
 # Node
@@ -120,11 +105,6 @@ cargo clippy -- -D warnings 2>&1 | tail -10
 # Go
 which go && go vet ./... 2>&1 | tail -10
 ```
-
-`ruff` checks lint/style and `ty` checks Python types. Record their exit codes and
-report diagnostics separately from the test suite. Do not claim a lint/type pass
-when a tool reports findings. If neither a project-installed tool nor `uvx` is
-available, report the check as unavailable rather than fabricating a result.
 
 **Baseline comparison:** If baseline was clean and your changes introduce failures,
 that's a regression. If baseline already had failures, only count NEW ones.
