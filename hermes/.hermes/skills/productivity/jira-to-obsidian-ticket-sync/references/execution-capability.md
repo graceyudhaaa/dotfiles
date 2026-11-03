@@ -1,0 +1,3 @@
+# Execution capability prerequisite
+
+Before starting a Jira-to-vault sync, verify that the active session exposes local filesystem/file-editing access to the resolved vault path. Jira search access alone is insufficient. If filesystem access is absent, stop before fetching or delegating work, report the blocker plainly, and do not describe the sync as started or in progress. Resume in a session with filesystem access and verify every touched note and the kanban after writing.
