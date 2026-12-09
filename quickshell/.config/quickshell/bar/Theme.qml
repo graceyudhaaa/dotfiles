@@ -44,4 +44,13 @@ Singleton {
     readonly property int traySpacing: 6
 
     readonly property int launcherIconSize: 10
+
+    // Workspaces
+    readonly property color workspaceActiveBackground: "#343b58"
+    readonly property color workspaceActiveUnderline: primaryColor
+    readonly property color workspaceUrgentBackground: alertColor
+    readonly property color workspaceEmptyForeground: disabledColor
+    readonly property int workspacePadding: 8
+    readonly property int workspaceUnderlineHeight: 2
+    readonly property int workspaceSpacing: 0
 }

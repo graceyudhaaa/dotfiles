@@ -9,6 +9,10 @@ RowLayout {
 
     Separator {}
 
+    Workspaces {}
+
+    Separator {}
+
     Storage {
         path: "/"
         label: "ROOT:"
