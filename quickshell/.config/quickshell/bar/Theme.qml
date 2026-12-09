@@ -42,4 +42,6 @@ Singleton {
     // System tray
     readonly property int trayIconSize: 14
     readonly property int traySpacing: 6
+
+    readonly property int launcherIconSize: 10
 }
