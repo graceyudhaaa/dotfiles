@@ -12,7 +12,8 @@ Singleton {
     property string activeWindow: ""
 
     readonly property var dockApps: {
-        let apps = Config.pinnedApps.slice()
+        let apps = PinService.pinnedApps.slice()
+
         for (const window of windows) {
             if (!apps.includes(window.appId))
                 apps.push(window.appId)

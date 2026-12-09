@@ -30,3 +30,4 @@ wallpaper/Pictures/walls/*
 !wallpaper/Pictures/walls/meme.png
 wallpaper/.config/wallpaper/current
 !wallpaper/.config/wallpaper/.gitkeep
+quickshell/.config/quickshell/dock/data/pinned.json

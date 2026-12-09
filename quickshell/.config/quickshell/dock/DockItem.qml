@@ -13,6 +13,9 @@ Item {
 
     signal menuStateChanged(bool opened)
 
+    readonly property bool pinned:
+        PinService.isPinned(appId)
+
     readonly property var app:
         DesktopEntries.byId(appId)
         ?? DesktopEntries.heuristicLookup(appId)
@@ -251,6 +254,20 @@ Item {
             contentItem: Rectangle {
                 implicitHeight: 1
                 color: Theme.menuBorder
+            }
+        }
+
+        StyledMenuItem {
+            text: root.pinned
+                ? "Unpin from dock"
+                : "Pin to dock"
+
+            iconText: root.pinned ? "󰤱" : "󰐃"
+
+            enabled: root.pinned || !!root.app
+
+            onTriggered: {
+                PinService.toggle(root.appId)
             }
         }
 
