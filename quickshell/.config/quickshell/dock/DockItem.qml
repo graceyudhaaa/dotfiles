@@ -9,12 +9,27 @@ import "components"
 Item {
     id: root
 
+    property real dragOffset: 0
+
+    readonly property bool dragging: dragHandler.active
+
+    signal draggingChangedState(bool dragging)
+
+    z: dragging ? 100 : 0
+
+    transform: Translate {
+        x: root.dragOffset
+    }
+
     required property string appId
 
     signal menuStateChanged(bool opened)
 
+    readonly property string resolvedAppId:
+        app ? app.id : appId
+
     readonly property bool pinned:
-        PinService.isPinned(appId)
+        PinService.isPinned(resolvedAppId)
 
     readonly property var app:
         DesktopEntries.byId(appId)
@@ -32,16 +47,27 @@ Item {
     property real bounceOffset: 0
 
     readonly property string iconSource: {
-        if (!app || !app.icon)
-            return Quickshell.iconPath(
-                "application-x-executable"
+        // First priority: desktop entry icon
+        if (app && app.icon) {
+            if (app.icon.startsWith("/"))
+                return "file://" + app.icon
+
+            const source = Quickshell.iconPath(
+                app.icon, true
             )
 
-        if (app.icon.startsWith("/"))
-            return "file://" + app.icon
+            if (source)
+                return source
+        }
 
+        // Second priority: native X11 icon
+        for (const window of root.appWindows) {
+            if (window.iconPath)
+                return "file://" + window.iconPath
+        }
+
+        // Last resort
         return Quickshell.iconPath(
-            app.icon,
             "application-x-executable"
         )
     }
@@ -90,10 +116,11 @@ Item {
 
         source: root.iconSource
 
-        scale: Config.magnification
-               && mouseArea.containsMouse
+        scale: root.dragging
             ? Theme.hoverScale
-            : 1.0
+            : Config.magnification && mouseArea.containsMouse
+                ? Theme.hoverScale
+                : 1.0
 
         transform: Translate {
             y: root.bounceOffset
@@ -166,6 +193,56 @@ Item {
             NumberAnimation {
                 duration: 120
             }
+        }
+    }
+
+    DragHandler {
+        id: dragHandler
+
+        enabled: root.pinned
+
+        target: null
+
+        acceptedButtons: Qt.LeftButton
+
+        xAxis.enabled: true
+        yAxis.enabled: false
+
+        onActiveTranslationChanged: {
+            if (active)
+                root.dragOffset = activeTranslation.x
+        }
+
+        onActiveChanged: {
+            if (active) {
+                root.draggingChangedState(true)
+            } else {
+                const from = PinService.pinnedApps.indexOf(
+                    root.appId
+                )
+
+                const distance =
+                    Theme.iconSize + Theme.spacing
+
+                const offset = Math.round(
+                    root.dragOffset / distance
+                )
+
+                root.dragOffset = 0
+                root.draggingChangedState(false)
+
+                if (offset !== 0 && from !== -1)
+                    PinService.move(from, from + offset)
+            }
+        }
+    }
+
+    Behavior on dragOffset {
+        enabled: !root.dragging
+
+        NumberAnimation {
+            duration: 120
+            easing.type: Easing.OutCubic
         }
     }
 
@@ -267,7 +344,7 @@ Item {
             enabled: root.pinned || !!root.app
 
             onTriggered: {
-                PinService.toggle(root.appId)
+                PinService.toggle(root.resolvedAppId)
             }
         }
 

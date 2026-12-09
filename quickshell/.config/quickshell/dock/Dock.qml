@@ -6,11 +6,54 @@ import "services"
 PanelWindow {
     id: root
 
+    readonly property rect dockGeometry: {
+        if (!root.screen)
+            return Qt.rect(0, 0, 0, 0)
+
+        const x = root.screen.x
+            + (root.screen.width - root.width) / 2
+
+        const y = root.screen.y
+            + root.screen.height
+            - Theme.dockHeight
+            - Theme.bottomMargin
+
+        return Qt.rect(
+            x,
+            y,
+            root.width,
+            Theme.dockHeight
+        )
+    }
+
+    readonly property bool windowOverlapping:
+        root.screen !== null
+        && WindowService.overlaps(
+            dockGeometry.x,
+            dockGeometry.y,
+            dockGeometry.width,
+            dockGeometry.height
+        )
+
+    readonly property bool shouldHide:
+        Config.hideMode === "auto"
+        || (
+            Config.hideMode === "intelligent"
+            && windowOverlapping
+        )
+
+    readonly property bool keepVisible:
+        dockHover.hovered
+        || menuOpen
+        || dragging
+
     property bool revealed: !Config.autoHide
     property bool menuOpen: false
 
     readonly property int animationSpace:
         Theme.bounceHeight + 12
+
+    property bool dragging: false
 
     readonly property int expandedHeight:
         Theme.dockHeight
@@ -42,9 +85,25 @@ PanelWindow {
     }
 
     function scheduleHide() {
-        if (Config.autoHide && !menuOpen)
-            hideTimer.restart()
+        if (!shouldHide || keepVisible) {
+            reveal()
+            return
+        }
+
+        hideTimer.restart()
     }
+
+    function updateVisibility() {
+        if (!shouldHide || keepVisible)
+            reveal()
+        else
+            scheduleHide()
+    }
+
+    onShouldHideChanged: updateVisibility()
+    onKeepVisibleChanged: updateVisibility()
+
+    Component.onCompleted: updateVisibility()
 
     onMenuOpenChanged: {
         if (menuOpen)
@@ -60,7 +119,7 @@ PanelWindow {
         repeat: false
 
         onTriggered: {
-            if (!dockHover.hovered && !root.menuOpen)
+            if (root.shouldHide && !root.keepVisible)
                 root.revealed = false
         }
     }
@@ -75,13 +134,6 @@ PanelWindow {
             id: dockHover
 
             blocking: false
-
-            onHoveredChanged: {
-                if (hovered)
-                    root.reveal()
-                else
-                    root.scheduleHide()
-            }
         }
 
         // Controls the mouse-sensitive window region
@@ -135,6 +187,15 @@ PanelWindow {
 
                         onMenuStateChanged: function(opened) {
                             root.menuOpen = opened
+                        }
+
+                        onDraggingChangedState: function(dragging) {
+                            root.dragging = dragging
+
+                            if (dragging)
+                                root.reveal()
+                            else
+                                root.scheduleHide()
                         }
                     }
                 }

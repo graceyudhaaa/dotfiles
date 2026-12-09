@@ -24,10 +24,13 @@ Singleton {
 
     function resolveApp(windowClass, instance) {
         const candidates = [
-            windowClass,
-            instance
-        ].filter(value => value)
+            instance,
+            windowClass
+        ].filter(value => !!value)
 
+        const entries = DesktopEntries.applications.values
+
+        // Exact desktop entry ID
         for (const candidate of candidates) {
             const app = DesktopEntries.byId(candidate)
 
@@ -35,16 +38,43 @@ Singleton {
                 return app.id
         }
 
+        // Match StartupWMClass and desktop entry ID
         for (const candidate of candidates) {
-            const app = DesktopEntries.heuristicLookup(
-                candidate
-            )
+            const normalized = candidate.toLowerCase()
+
+            for (const app of entries) {
+                if (
+                    app.startupClass.toLowerCase() === normalized
+                    || app.id.toLowerCase() === normalized
+                ) {
+                    return app.id
+                }
+            }
+        }
+
+        // Quickshell's heuristic matching
+        for (const candidate of candidates) {
+            const app = DesktopEntries.heuristicLookup(candidate)
 
             if (app)
                 return app.id
         }
 
         return windowClass || instance
+    }
+
+    function overlaps(x, y, width, height) {
+        return windows.some(function(window) {
+            if (!window.visible || window.minimized)
+                return false
+
+            return (
+                window.x < x + width
+                && window.x + window.width > x
+                && window.y < y + height
+                && window.y + window.height > y
+            )
+        })
     }
 
     function windowsForApp(appId) {
@@ -144,6 +174,15 @@ Singleton {
                                     workspace: window.workspace,
                                     minimized: window.minimized,
                                     active: window.active,
+                                    iconPath: window.iconPath,
+
+                                    x: window.x,
+                                    y: window.y,
+                                    width: window.width,
+                                    height: window.height,
+                                    visible: window.visible,
+                                    fullscreen: window.fullscreen,
+
                                     appId: root.resolveApp(
                                         window.windowClass,
                                         window.instance

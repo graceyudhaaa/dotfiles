@@ -1,6 +1,8 @@
 import sys
 import json
 import gi
+import os
+
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Wnck", "3.0")
@@ -11,6 +13,15 @@ from gi.repository import Gtk, Gdk, GdkX11, Wnck, GLib
 
 class WindowBackend:
     def __init__(self):
+        import os
+        import tempfile
+
+        self.icon_dir = tempfile.TemporaryDirectory(
+            prefix="quickshell-dock-icons-"
+        )
+
+        self.icon_cache = {}
+
         Gtk.init([])
 
         Wnck.set_client_type(Wnck.ClientType.PAGER)
@@ -49,6 +60,31 @@ class WindowBackend:
 
         self.publish()
 
+    def get_window_icon(self, window):
+        xid = window.get_xid()
+
+        if xid in self.icon_cache:
+            return self.icon_cache[xid]
+
+        if window.get_icon_is_fallback():
+            return ""
+
+        icon = window.get_icon()
+
+        if icon is None:
+            return ""
+
+        path = os.path.join(
+            self.icon_dir.name,
+            f"{xid}.png"
+        )
+
+        icon.savev(path, "png", [], [])
+
+        self.icon_cache[xid] = path
+
+        return path
+
     def timestamp(self):
         root = Gdk.get_default_root_window()
         return GdkX11.x11_get_server_time(root)
@@ -64,6 +100,7 @@ class WindowBackend:
             window.connect("state-changed", self.on_changed),
             window.connect("workspace-changed", self.on_changed),
             window.connect("class-changed", self.on_changed),
+            window.connect("geometry-changed", self.on_changed),
         ]
 
         self.watched[xid] = handlers
@@ -87,6 +124,7 @@ class WindowBackend:
             GLib.idle_add(self.publish)
 
     def publish(self):
+        active_workspace = self.screen.get_active_workspace()
         self.pending_update = False
 
         active = self.screen.get_active_window()
@@ -104,9 +142,23 @@ class WindowBackend:
 
             workspace = window.get_workspace()
 
+            x, y, width, height = window.get_geometry()
+
+            visible = (
+                active_workspace is not None
+                and window.is_visible_on_workspace(active_workspace)
+            )
+
             windows.append({
+                "x": x,
+                "y": y,
+                "width": width,
+                "height": height,
+                "visible": visible,
+                "fullscreen": window.is_fullscreen(),
                 "id": hex(window.get_xid()),
                 "title": window.get_name(),
+                "iconPath": self.get_window_icon(window),
                 "windowClass": (
                     window.get_class_group_name() or ""
                 ),

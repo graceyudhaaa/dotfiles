@@ -4,7 +4,14 @@ import Quickshell
 import QtQuick
 
 Singleton {
-    readonly property bool autoHide: true
+    // "never"       - Always visible
+    // "auto"        - Hide when cursor leaves
+    // "intelligent" - Hide when windows overlap
+
+    readonly property string hideMode: "intelligent"
+
+    readonly property bool autoHide:
+        hideMode !== "never"
     readonly property bool magnification: true
 
     readonly property var pinnedApps: [
