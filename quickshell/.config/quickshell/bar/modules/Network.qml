@@ -1,9 +1,16 @@
-import QtQuick
+import Quickshell
 import Quickshell.Io
+import QtQuick
 import ".."
+import "../widgets"
 
 Text {
     id: root
+
+    NetworkMenu {
+        id: networkMenu
+        anchorItem: root
+    }
 
     property string connectionType: "disconnected"
     property int signalStrength: 0
@@ -81,7 +88,7 @@ Text {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: wifiProc.running = true
+        onClicked: networkMenu.visible = !networkMenu.visible
     }
 
     Process {
