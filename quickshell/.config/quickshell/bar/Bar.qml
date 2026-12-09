@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import "modules"
+import "services"
 
 PanelWindow {
     id: bar
@@ -18,6 +19,8 @@ PanelWindow {
 
     implicitHeight: Theme.barHeight
     color: "transparent"
+
+    visible: !FullscreenService.fullscreen
 
     Rectangle {
         anchors {
