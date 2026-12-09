@@ -9,9 +9,16 @@ Text {
 
     MouseArea {
         anchors.fill: parent
+
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: logoutProc.running = true
+        onClicked: {
+            Quickshell.execDetached([
+                "quickshell",
+                "-p",
+                Quickshell.shellPath("../power/shell.qml")
+            ])
+        }
     }
 
     Process {
