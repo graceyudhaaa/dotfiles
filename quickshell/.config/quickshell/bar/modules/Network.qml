@@ -88,15 +88,21 @@ Text {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: networkMenu.visible = !networkMenu.visible
+        onClicked: {
+            if (Config.networkMenu === "rofi") {
+                wifiProc.running = true
+            } else {
+                networkMenu.visible = !networkMenu.visible
+            }
+        }
     }
 
     Process {
         id: wifiProc
 
         command: [
-            "sh", "-c",
-            "~/.config/rofi/rofi-wifi.sh"
+            "bash",
+            Quickshell.env("HOME") + "/.config/rofi/rofi-wifi.sh"
         ]
     }
 
