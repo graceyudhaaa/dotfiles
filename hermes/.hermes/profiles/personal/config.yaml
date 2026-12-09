@@ -26,7 +26,7 @@ memory:
   provider: honcho
   nudge_interval: 10
   flush_min_turns: 6
-_config_version: 40
+_config_version: 56
 platform_toolsets:
   cli:
     - hermes-cli

@@ -12,6 +12,7 @@ fonts/.fonts/*
 
 # unused themes
 themes/.themes/*
+!themes/.themes/catpppuccin-frappe
 !themes/.themes/prelude-dfr-0.5-tokyo
 !themes/.themes/Tokyonight-Dark-Moon
 

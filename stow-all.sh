@@ -3,6 +3,7 @@ dirs=(
   autostart
   bash
   fish
+  hermes
   kitty
   mpv
   picom

@@ -5,7 +5,6 @@ Type=Application
 Name=polybar
 Comment=polybar
 Exec=polybar
-OnlyShowIn=XFCE;
 RunHook=0
 StartupNotify=false
 Terminal=false

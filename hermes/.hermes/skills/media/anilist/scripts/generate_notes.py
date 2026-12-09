@@ -68,8 +68,13 @@ def completed_str(e):
 def score_str(e):
     return str(e["score"]) if e["score"] else ""
 
-def frontmatter(title, typ, url, mal=None, status=None, progress=None, score=None, season=None, format_=None):
+def frontmatter(title, typ, url, mal=None, status=None, progress=None, score=None,
+                season=None, format_=None, media=None, tracking=None, part_counts=None):
     lines = ["---", f"Title: {title}"]
+    if media:
+        lines.append(f"Media: {media}")
+    if tracking:
+        lines.append(f"Tracking: {tracking}")
     if mal:
         lines.append(f"MyAnimeList: {mal}")
     lines.append(f"Type: {format_ or typ}")
@@ -81,6 +86,9 @@ def frontmatter(title, typ, url, mal=None, status=None, progress=None, score=Non
         lines.append(f"Score: {score}")
     if season:
         lines.append(f"Season: {season}")
+    if part_counts is not None:
+        for key in ("Parts", "Completed Parts", "Current Parts", "Planning Parts", "Dropped Parts"):
+            lines.append(f"{key}: {part_counts[key]}")
     lines.append(f"AniList: {url}")
     lines.append("---")
     return "\n".join(lines) + "\n"
@@ -319,7 +327,8 @@ def gen_standalone(media_id, entries, typ):
     fmt = "Manga" if typ == "MANGA" else m["format"]
     fm = frontmatter(t, typ, m["siteUrl"], mal=mal, status=status_word(e["status"]),
                      progress=f"{prog} {unit(m)}" if prog else None,
-                     score=score_str(e), season=season_str(m), format_=fmt)
+                     score=score_str(e), season=season_str(m), format_=fmt,
+                     media="Anime" if typ == "ANIME" else "Manga", tracking="Title")
     body = [fm, "", f"Genres: {fmt_tags(m['genres'])}", ""]
     if len(entries) > 1:
         body.append("| List | Status | Progress | Score | Completed |")
@@ -336,8 +345,19 @@ def gen_franchise(fname, spec, typ):
     for i in ids:
         recs[i] = next(r for r in DATA[typ] if r["media"]["id"] == i)
     mal = spec.get("mal") or (MAL_LINKS.get(typ, {}).get(ids[0]) if ids else None)
-    fm = frontmatter(spec["title"], "Anime" if typ == "ANIME" else "Manga",
-                     "https://anilist.co/user/handful4746", mal=mal)
+    part_statuses = [status_word(recs[i]["status"]) for i in ids]
+    overall_status = part_statuses[0] if part_statuses and len(set(part_statuses)) == 1 else "Mixed"
+    part_counts = {
+        "Parts": len(part_statuses),
+        "Completed Parts": part_statuses.count("Completed"),
+        "Current Parts": sum(s in {"Watching", "Rewatching"} for s in part_statuses),
+        "Planning Parts": part_statuses.count("Planning"),
+        "Dropped Parts": part_statuses.count("Dropped"),
+    }
+    media_label = "Anime" if typ == "ANIME" else "Manga"
+    fm = frontmatter(spec["title"], media_label,
+                     "https://anilist.co/user/handful4746", mal=mal, status=overall_status,
+                     media=media_label, tracking="Franchise", part_counts=part_counts)
     genres = fmt_tags(recs[ids[0]]["media"]["genres"]) if ids else ""
     body = [fm, "", f"Genres: {genres}", "", "## Parts", "",
             "| Part | Status | Progress | Score | Completed | AniList |",

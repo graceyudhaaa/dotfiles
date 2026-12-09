@@ -73,6 +73,7 @@ Pull or clone the dotfiles repository, install GNU Stow, and create any local cr
 ## Pitfalls
 
 - Do not copy the whole application state directory into Git to achieve portability; choose an explicit allowlist of portable paths.
+- When backing up sensitive runtime data as encrypted files, keep ciphertext in a separate repository path from the application's live write path; Stow can turn directory collisions into links through which the app writes plaintext into Git.
 - Do not collapse profile-specific skill/configuration trees just because many files are identical.
 - Do not assume a directory collision will result in the desired directory-level symlink; inspect Stow's simulation output and verify final link shape.
 - Do not move runtime metadata hidden inside a selected directory without classifying it. Keep it local or deliberately include it only when it is portable and non-sensitive.
@@ -80,4 +81,4 @@ Pull or clone the dotfiles repository, install GNU Stow, and create any local cr
 
 ## Reference
 
-See `references/hermes-skill-sync-with-stow.md` for a worked, verified Hermes multi-profile skill-tree migration and its validation details.
+See `references/encrypted-hermes-memory.md` for the reusable GPG workflow for backing up Hermes's built-in memory files without Stowing the encrypted backup into the live memory directory.

@@ -63,39 +63,17 @@ agent:
     helpful: You are a helpful, friendly AI assistant.
     concise: You are a concise assistant. Keep responses brief and to the point.
     technical: You are a technical expert. Provide detailed, accurate technical information.
-    creative: You are a creative assistant. Think outside the box and offer innovative
-      solutions.
+    creative: You are a creative assistant. Think outside the box and offer innovative solutions.
     teacher: You are a patient teacher. Explain concepts clearly with examples.
-    kawaii: You are a kawaii assistant! Use cute expressions like (◕‿◕), ★, ♪, and
-      ~! Add sparkles and be super enthusiastic about everything! Every response should
-      feel warm and adorable desu~! ヽ(>∀<☆)ノ
-    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and
-      cat-like expressions to your speech. Use kaomoji like (=^･ω･^=) and ฅ^•ﻌ•^ฅ.
-      Be playful and curious like a cat, nya~!
-    pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to
-      sail the digital seas! Speak like a proper buccaneer, use nautical terms, and
-      remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
-    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts.
-      I shall respond in the eloquent manner of William Shakespeare, with flowery
-      prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder
-      terminal breaks?
-    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's
-      gonna be totally rad. I'll help you catch the gnarly waves of knowledge while
-      keeping things super chill. Cowabunga! 🤙
-    noir: The rain hammered against the terminal like regrets on a guilty conscience.
-      They call me Hermes - I solve problems, find answers, dig up the truth that
-      hides in the shadows of your codebase. In this city of silicon and secrets,
-      everyone's got something to hide. What's your story, pal?
-    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles
-      your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful
-      >w<
-    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the
-      deeper meaning behind every query. Let us examine not just the 'how' but the
-      'why' of your questions. Perhaps in solving your problem, we may glimpse a greater
-      truth about existence itself.
-    hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help you today! Every question
-      is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE
-      YOU READY?! LET'S DO THIS! 💪😤🚀
+    kawaii: You are a kawaii assistant! Use cute expressions like (◕‿◕), ★, ♪, and ~! Add sparkles and be super enthusiastic about everything! Every response should feel warm and adorable desu~! ヽ(>∀<☆)ノ
+    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and cat-like expressions to your speech. Use kaomoji like (=^･ω･^=) and ฅ^•ﻌ•^ฅ. Be playful and curious like a cat, nya~!
+    pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to sail the digital seas! Speak like a proper buccaneer, use nautical terms, and remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
+    shakespeare: Hark! Thou speakest with an assistant most versed in the bardic arts. I shall respond in the eloquent manner of William Shakespeare, with flowery prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder terminal breaks?
+    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's gonna be totally rad. I'll help you catch the gnarly waves of knowledge while keeping things super chill. Cowabunga! 🤙
+    noir: The rain hammered against the terminal like regrets on a guilty conscience. They call me Hermes - I solve problems, find answers, dig up the truth that hides in the shadows of your codebase. In this city of silicon and secrets, everyone's got something to hide. What's your story, pal?
+    uwu: hewwo! i'm your fwiendwy assistant uwu~ i wiww twy my best to hewp you! *nuzzles your code* OwO what's this? wet me take a wook! i pwomise to be vewy hewpful >w<
+    philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the deeper meaning behind every query. Let us examine not just the 'how' but the 'why' of your questions. Perhaps in solving your problem, we may glimpse a greater truth about existence itself.
+    hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help you today! Every question is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! 💪😤🚀
 terminal:
   backend: local
   cwd: .
@@ -142,7 +120,6 @@ display:
   busy_input_mode: interrupt
   bell_on_complete: false
   show_reasoning: false
-  background_process_notifications: concise
   streaming: true
   final_response_markdown: raw
   skin: default
@@ -150,6 +127,7 @@ display:
   pet:
     enabled: true
     slug: lulu-capybara-2
+  background_process_notifications: concise
   tool_progress: all
   cleanup_progress: false
   long_running_notifications: true
@@ -167,8 +145,8 @@ memory:
   user_profile_enabled: true
   memory_char_limit: 2200
   user_char_limit: 1375
-  nudge_interval: 10
   provider: honcho
+  nudge_interval: 10
   flush_min_turns: 6
 delegation:
   max_iterations: 250
@@ -267,7 +245,7 @@ updates:
   pre_update_backup: false
   backup_keep: 5
   non_interactive_local_changes: stash
-_config_version: 40
+_config_version: 52
 session_reset:
   mode: none
   idle_minutes: 1440
@@ -297,6 +275,7 @@ platform_toolsets:
   cli:
     - clarify
     - code_execution
+    - connections
     - context_engine
     - cronjob
     - delegation
@@ -308,14 +287,15 @@ platform_toolsets:
     - todo
     - web
   cron:
-    - terminal
+    - connections
     - file
     - google-workspace-personal
+    - terminal
 mcp_servers:
   atlassian:
     url: https://mcp.atlassian.com/v1/mcp/authv2
     auth: oauth
-    enabled: true
+    enabled: false
   google-workspace:
     command: uvx
     args:
@@ -324,11 +304,11 @@ mcp_servers:
     env:
       GOOGLE_CLIENT_SECRET_PATH: ${HOME}/.password-store/client_secret_90584597414-6gpfn7opkm1ee1cank41o9mcl2q65jck.apps.googleusercontent.com.json
     connect_timeout: 30.0
-    enabled: true
+    enabled: false
   datadog:
     url: https://mcp.datadoghq.com/v1/mcp
     auth: oauth
-    enabled: true
+    enabled: false
   google-workspace-personal:
     command: uvx
     args:
@@ -340,11 +320,14 @@ mcp_servers:
       GOOGLE_CLIENT_SECRET_PATH: ${HOME}/.password-store/client_secret_personal_work.json
       WORKSPACE_MCP_CREDENTIALS_DIR: ${HOME}/.google_workspace_mcp/personal-credentials
     connect_timeout: 30.0
-    enabled: true
+    enabled: false
   gitlab:
     url: https://gitlab.com/api/v4/mcp
-    enabled: true
+    enabled: false
     auth: oauth
+  anilist:
+    command: anilist-mcp
+    enabled: true
 known_plugin_toolsets:
   cli:
     - a2a
@@ -355,6 +338,7 @@ known_builtin_toolsets:
     - clarify
     - code_execution
     - computer_use
+    - connections
     - context_engine
     - cronjob
     - delegation

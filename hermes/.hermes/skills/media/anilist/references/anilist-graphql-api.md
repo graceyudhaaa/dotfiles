@@ -50,6 +50,7 @@ query($user:String!, $type:MediaType!){
 
 ## Quirks / failure modes seen
 
+- `MediaListGroup.isCompletedList` is not a valid AniList GraphQL field. If querying list-group flags, use `isSplitCompletedList` (with `isCustomList`) instead; the former caused HTTP 400s on public profile reads.
 - HTTP 400 with `{"errors":[{"message":"Syntax Error: Unexpected }"}]}` — GraphQL is brace-sensitive; an extra `}` anywhere invalidates the whole request. Keep the query in a file, not an inline `python3 -c` string (also avoids the security scanner flagging embedded GraphQL payloads).
 - A franchise is often split across many media ids (JoJo: 12 anime entries incl. both OVAs + Steel Ball Run stages; Gintama: 12 season/movie entries; Evangelion: TV + Death&Rebirth + EoE + 4 Rebuild movies). One-note-per-title generation MUST merge these; a naive one-note-per-entry run produces ~300 notes with 60+ duplicates of the same franchise.
 - `siteUrl` distinguishes type: `https://anilist.co/anime/<id>` vs `https://anilist.co/manga/<id>` — useful for cross-linking and verification.
