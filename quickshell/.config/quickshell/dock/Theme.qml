@@ -29,8 +29,11 @@ Singleton {
     readonly property int fontSize: 12
 
     // Hover animation
-    readonly property real hoverScale: 1.30
+    readonly property real hoverScale: 2.5
+    readonly property real magnificationRange: 2.0
     readonly property int hoverDuration: 150
+    readonly property int magnificationSpace:
+        Math.ceil(iconSize * Math.max(0, hoverScale - 1))
 
     // Launch animation
     readonly property int bounceHeight: 10

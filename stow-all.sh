@@ -8,6 +8,7 @@ dirs=(
   mpv
   picom
   polybar
+  quickshell
   rofi
   starship
   sxhkd

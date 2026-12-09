@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Widgets
+import Quickshell.Io
 import QtQuick
 import QtQuick.Controls
 import QtQml.Models
@@ -10,6 +11,7 @@ Item {
     id: root
 
     property real dragOffset: 0
+    property real magnificationOffset: 0
 
     readonly property bool dragging: dragHandler.active
 
@@ -18,7 +20,14 @@ Item {
     z: dragging ? 100 : 0
 
     transform: Translate {
-        x: root.dragOffset
+        x: root.dragOffset + root.magnificationOffset
+    }
+
+    Behavior on magnificationOffset {
+        NumberAnimation {
+            duration: Theme.hoverDuration
+            easing.type: Easing.OutCubic
+        }
     }
 
     required property string appId
@@ -72,15 +81,36 @@ Item {
         )
     }
 
+    property real magnificationFactor: 1.0
+
+    // Keep the RowLayout slots fixed; animate only the visual icon and its
+    // translation so hover geometry cannot feed back into magnification.
     implicitWidth: Theme.iconSize
     implicitHeight: Theme.dockHeight
 
-    function launch() {
-        if (!app)
-            return
+    Behavior on magnificationFactor {
+        NumberAnimation {
+            duration: Theme.hoverDuration
+            easing.type: Easing.OutCubic
+        }
+    }
 
+    function launch() {
         bounceAnimation.restart()
-        app.execute()
+
+        if (app) {
+            try {
+                app.execute()
+                return
+            } catch (error) {
+                console.warn("Desktop entry launch failed:", root.appId, error)
+            }
+        }
+
+        // A delayed or unavailable DesktopEntries lookup must not make a
+        // pinned launcher inert. gtk-launch resolves the .desktop entry ID.
+        if (pinned && !fallbackLauncher.running)
+            fallbackLauncher.running = true
     }
 
     function openMenuAbove(menu) {
@@ -89,6 +119,17 @@ Item {
             (root.width - menu.width) / 2,
             -menu.height - 8
         )
+    }
+
+    Process {
+        id: fallbackLauncher
+
+        command: ["gtk-launch", root.appId]
+
+        onExited: function(exitCode) {
+            if (exitCode !== 0)
+                console.warn("Could not launch pinned desktop entry:", root.appId, exitCode)
+        }
     }
 
     function activate() {
@@ -106,31 +147,62 @@ Item {
     }
 
     // Application icon
-    IconImage {
+    Image {
         id: appIcon
 
-        anchors.centerIn: parent
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: parent.bottom
+            bottomMargin: (Theme.dockHeight - Theme.iconSize) / 2
+        }
 
         width: Theme.iconSize
         height: Theme.iconSize
+        sourceSize.width: Math.ceil(Theme.iconSize * Theme.hoverScale * 2)
+        sourceSize.height: Math.ceil(Theme.iconSize * Theme.hoverScale * 2)
+        fillMode: Image.PreserveAspectFit
+        smooth: true
+        mipmap: true
 
-        source: root.iconSource
+        property bool usingFallbackIcon: false
 
-        scale: root.dragging
-            ? Theme.hoverScale
-            : Config.magnification && mouseArea.containsMouse
-                ? Theme.hoverScale
-                : 1.0
+        source: usingFallbackIcon
+            ? Quickshell.iconPath("application-x-executable", true)
+            : root.iconSource
+
+        onSourceChanged: {
+            if (source !== Quickshell.iconPath("application-x-executable", true))
+                usingFallbackIcon = false
+        }
+
+        onStatusChanged: {
+            if (status === Image.Error && !usingFallbackIcon)
+                usingFallbackIcon = true
+        }
+
+        scale: root.dragging && Config.magnification
+            ? Theme.hoverScale : root.magnificationFactor
+        transformOrigin: Item.Bottom
 
         transform: Translate {
             y: root.bounceOffset
         }
+    }
 
-        Behavior on scale {
-            NumberAnimation {
-                duration: Theme.hoverDuration
-                easing.type: Easing.OutCubic
-            }
+    Rectangle {
+        anchors.fill: appIcon
+        visible: !appIcon.source || appIcon.status === Image.Error
+        radius: 6
+        color: "#394150"
+
+        Text {
+            anchors.centerIn: parent
+            text: root.app && root.app.name
+                ? String(root.app.name).charAt(0).toUpperCase()
+                : root.appId.charAt(0).toUpperCase()
+            color: "#ffffff"
+            font.pixelSize: Theme.iconSize * 0.58
+            font.bold: true
         }
     }
 
@@ -196,10 +268,17 @@ Item {
         }
     }
 
+    // Keep left-click activation separate from the drag recognizer. TapHandler
+    // gives DragHandler room to take over once the pointer crosses the drag threshold.
+    TapHandler {
+        acceptedButtons: Qt.LeftButton
+        onTapped: root.activate()
+    }
+
     DragHandler {
         id: dragHandler
 
-        enabled: root.pinned
+        enabled: true
 
         target: null
 
@@ -217,7 +296,7 @@ Item {
             if (active) {
                 root.draggingChangedState(true)
             } else {
-                const from = PinService.pinnedApps.indexOf(
+                const from = WindowService.dockApps.indexOf(
                     root.appId
                 )
 
@@ -232,7 +311,7 @@ Item {
                 root.draggingChangedState(false)
 
                 if (offset !== 0 && from !== -1)
-                    PinService.move(from, from + offset)
+                    WindowService.moveDockApp(from, from + offset)
             }
         }
     }
@@ -253,18 +332,12 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
 
-        acceptedButtons: Qt.LeftButton
-                       | Qt.MiddleButton
-                       | Qt.RightButton
+        acceptedButtons: Qt.MiddleButton | Qt.RightButton
 
         cursorShape: Qt.PointingHandCursor
 
         onClicked: function(mouse) {
             switch (mouse.button) {
-                case Qt.LeftButton:
-                    root.activate()
-                    break
-
                 case Qt.MiddleButton:
                     root.launch()
                     break

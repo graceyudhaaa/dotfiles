@@ -7,12 +7,71 @@ import "components"
 PanelWindow {
     id: root
 
+    // The host window and the hover coordinate system must not depend on
+    // the animated icon widths. Only the visible background/layout does.
+    readonly property int appCount: WindowService.dockApps.length
+    readonly property real iconPitch: Theme.iconSize + Theme.spacing
+    readonly property real normalAppsWidth:
+        appCount * Theme.iconSize + Math.max(0, appCount - 1) * Theme.spacing
+    readonly property real normalDockWidth:
+        Theme.padding * 2 + normalAppsWidth
+        + (traySection.visible ? traySection.implicitWidth
+            + (appCount > 0 ? Theme.spacing : 0) : 0)
+    readonly property int magnificationReserve: Config.magnification
+        ? Math.ceil(Math.min(appCount, 2 * Math.ceil(Theme.magnificationRange) + 1)
+            * Theme.iconSize * Math.max(0, Theme.hoverScale - 1))
+        : 0
+    readonly property real normalDockLeft:
+        (dockContainer.width - normalDockWidth) / 2
+    readonly property real cursorX: dockHover.point.position.x
+    property real lastHoverX: 0
+    readonly property real magnificationCursorX:
+        dockHover.hovered ? cursorX : lastHoverX
+
+    onCursorXChanged: {
+        if (dockHover.hovered)
+            lastHoverX = cursorX
+    }
+
+    function magnificationFor(index) {
+        if (!Config.magnification || (!dockHover.hovered && !menuOpen)
+            || !revealed || dragging || Theme.magnificationRange <= 0)
+            return 1.0
+
+        // Use fixed slot centers, never animated item/layout geometry.
+        const center = normalDockLeft + Theme.padding
+            + Theme.iconSize / 2 + index * iconPitch
+        const distance = Math.abs(magnificationCursorX - center) / iconPitch
+        const influence = Math.max(0, 1 - distance / Theme.magnificationRange)
+        return 1 + Math.max(0, Theme.hoverScale - 1) * influence * influence
+    }
+
+    function magnificationOffset(index) {
+        let before = 0
+        let total = 0
+        for (let i = 0; i < appCount; i++) {
+            const expansion = Theme.iconSize * (magnificationFor(i) - 1)
+            total += expansion
+            if (i < index)
+                before += expansion
+        }
+        const own = Theme.iconSize * (magnificationFor(index) - 1)
+        return before + own / 2 - total / 2
+    }
+
+    readonly property real totalMagnificationExpansion: {
+        let total = 0
+        for (let i = 0; i < appCount; i++)
+            total += Theme.iconSize * (magnificationFor(i) - 1)
+        return total
+    }
+
     readonly property rect dockGeometry: {
         if (!root.screen)
             return Qt.rect(0, 0, 0, 0)
 
         const x = root.screen.x
-            + (root.screen.width - root.width) / 2
+            + (root.screen.width - normalDockWidth) / 2
 
         const y = root.screen.y
             + root.screen.height
@@ -22,7 +81,7 @@ PanelWindow {
         return Qt.rect(
             x,
             y,
-            root.width,
+            normalDockWidth,
             Theme.dockHeight
         )
     }
@@ -52,7 +111,7 @@ PanelWindow {
     property bool menuOpen: false
 
     readonly property int animationSpace:
-        Theme.bounceHeight + 12
+        Theme.bounceHeight + Theme.magnificationSpace + 12
 
     property bool dragging: false
 
@@ -65,8 +124,7 @@ PanelWindow {
         bottom: true
     }
 
-    implicitWidth: dockLayout.implicitWidth
-                   + Theme.padding * 2
+    implicitWidth: Math.max(1, Math.ceil(normalDockWidth + magnificationReserve))
 
     implicitHeight: expandedHeight
 
@@ -91,7 +149,8 @@ PanelWindow {
             return
         }
 
-        hideTimer.restart()
+        if (revealed && !hideTimer.running)
+            hideTimer.start()
     }
 
     function updateVisibility() {
@@ -105,13 +164,6 @@ PanelWindow {
     onKeepVisibleChanged: updateVisibility()
 
     Component.onCompleted: updateVisibility()
-
-    onMenuOpenChanged: {
-        if (menuOpen)
-            reveal()
-        else if (!dockHover.hovered)
-            scheduleHide()
-    }
 
     Timer {
         id: hideTimer
@@ -143,19 +195,22 @@ PanelWindow {
 
             anchors {
                 bottom: parent.bottom
-                left: parent.left
-                right: parent.right
+                horizontalCenter: parent.horizontalCenter
             }
 
+            // The mask changes on reveal/hide, never per animation frame.
+            width: root.revealed ? dockContainer.width : root.normalDockWidth
             height: root.revealed
-                ? root.expandedHeight
+                ? Theme.dockHeight + Theme.bottomMargin + Theme.magnificationSpace
                 : Theme.activationHeight
         }
 
         Rectangle {
             id: dockBackground
 
-            width: parent.width
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: dockLayout.implicitWidth
+                + root.totalMagnificationExpansion + Theme.padding * 2
             height: Theme.dockHeight
 
             y: root.revealed
@@ -183,8 +238,11 @@ PanelWindow {
 
                     delegate: DockItem {
                         required property string modelData
+                        required property int index
 
                         appId: modelData
+                        magnificationFactor: root.magnificationFor(index)
+                        magnificationOffset: root.magnificationOffset(index)
 
                         onMenuStateChanged: function(opened) {
                             root.menuOpen = opened
@@ -202,10 +260,23 @@ PanelWindow {
                 }
 
                 TraySection {
-                        onMenuStateChanged: function(opened) {
-                            root.menuOpen = opened
+                    id: traySection
+
+                    transform: Translate {
+                        x: root.totalMagnificationExpansion / 2
+
+                        Behavior on x {
+                            NumberAnimation {
+                                duration: Theme.hoverDuration
+                                easing.type: Easing.OutCubic
+                            }
                         }
                     }
+
+                    onMenuStateChanged: function(opened) {
+                        root.menuOpen = opened
+                    }
+                }
             }
         }
     }
