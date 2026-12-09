@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+PYTHON="$HERMES_HOME/hermes-agent/venv/bin/python"
+SERVER="$HERMES_HOME/mcp/anilist_mcp.py"
+
+if [ ! -x "$PYTHON" ]; then
+  printf 'AniList MCP: Hermes Python not found at %s\n' "$PYTHON" >&2
+  exit 127
+fi
+if [ ! -f "$SERVER" ]; then
+  printf 'AniList MCP: server script not found at %s\n' "$SERVER" >&2
+  exit 127
+fi
+
+exec "$PYTHON" "$SERVER" "$@"

@@ -1,0 +1,22 @@
+{
+  "exit_code": 1,
+  "feature_list": null,
+  "finished_at": "2026-12-08T11:45:29.521370+00:00",
+  "kind": "sync",
+  "outcome": "failed",
+  "platform": null,
+  "refusal": null,
+  "schema": 1,
+  "started_at": "2026-12-08T11:45:29.341518+00:00",
+  "steps": [
+    {
+      "at": "2026-12-08T11:45:29.521280+00:00",
+      "detail": "ValueError: plugin publication paths escape or overlap their home",
+      "name": "dependency-sync",
+      "ok": false
+    }
+  ],
+  "update_id": "ccae750bc42642cea1780ed8e34c957f",
+  "venv_rebuild": null,
+  "warnings": []
+}

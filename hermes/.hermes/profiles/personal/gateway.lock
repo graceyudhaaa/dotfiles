@@ -1,0 +1,1 @@
+{"pid": 10855, "kind": "hermes-gateway", "argv": ["/home/graceyudha/.hermes/hermes-agent/hermes_cli/main.py", "gateway", "run", "--quiet", "--idle-exit"], "start_time": 42400, "hermes_home": "/home/graceyudha/code/dotfiles/hermes/.hermes/profiles/personal", "pidns": "4026531836"}

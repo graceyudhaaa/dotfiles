@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/home/graceyudha/.hermes/logs/curator/20261208-112815",
+  "last_run_at": "2026-12-08T11:28:15.092555+00:00",
+  "last_run_duration_seconds": 3.691836,
+  "last_run_summary": "auto: 2 archived; llm: skipped (consolidation off)",
+  "last_run_summary_shown_at": "2026-12-08T11:28:15.092555+00:00",
+  "paused": false,
+  "run_count": 2
+}

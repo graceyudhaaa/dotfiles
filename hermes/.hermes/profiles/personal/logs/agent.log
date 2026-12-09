@@ -1,0 +1,434 @@
+2026-11-03 23:39:13,190 INFO hermes_cli.left_core_migration: GitHub Copilot plugin install failed recently for /home/graceyudha/.hermes/profiles/personal; retrying later or on `hermes update`
+2026-11-04 00:32:08,780 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 00:32:08,783 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 00:32:08,785 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 00:32:08,858 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 00:32:08,862 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 00:32:08,867 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 00:32:08,872 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 00:32:08,876 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 00:32:08,880 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 00:32:08,885 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 00:32:08,890 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 00:32:08,890 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 00:32:08,894 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 00:32:08,903 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 00:32:08,906 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 00:32:08,910 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 00:32:08,913 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 00:32:08,916 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 00:32:08,919 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 00:32:08,923 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 00:32:08,927 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 00:32:08,930 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 00:32:08,932 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 00:32:08,936 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 00:32:08,938 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 00:32:08,941 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 00:32:08,944 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 00:32:08,947 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 00:32:08,948 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 00:32:18,312 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-11-04 00:32:18,704 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-11-04 09:18:18,710 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 09:18:18,714 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 09:18:18,718 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 09:18:18,791 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 09:18:18,795 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 09:18:18,797 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 09:18:18,800 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 09:18:18,803 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 09:18:18,806 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 09:18:18,808 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 09:18:18,811 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 09:18:18,812 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 09:18:18,816 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 09:18:18,825 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 09:18:18,829 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 09:18:18,832 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 09:18:18,835 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 09:18:18,837 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 09:18:18,840 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 09:18:18,843 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 09:18:18,846 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 09:18:18,848 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 09:18:18,851 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 09:18:18,853 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 09:18:18,856 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 09:18:18,858 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 09:18:18,861 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 09:18:18,865 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 09:18:18,865 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 09:18:26,865 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-11-04 09:18:27,243 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-11-04 20:08:48,172 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 20:08:48,175 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 20:08:48,178 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 20:08:48,254 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 20:08:48,257 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 20:08:48,260 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 20:08:48,263 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 20:08:48,266 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 20:08:48,269 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 20:08:48,273 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 20:08:48,276 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 20:08:48,276 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 20:08:48,280 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 20:08:48,288 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 20:08:48,293 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 20:08:48,296 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 20:08:48,300 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 20:08:48,302 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 20:08:48,305 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 20:08:48,307 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 20:08:48,310 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 20:08:48,312 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 20:08:48,314 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 20:08:48,317 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 20:08:48,320 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 20:08:48,322 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 20:08:48,325 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 20:08:48,327 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 20:08:48,328 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 20:09:11,021 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-11-04 20:09:11,380 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-11-04 20:16:11,474 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 20:16:11,477 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 20:16:11,480 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 20:16:11,575 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 20:16:11,580 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 20:16:11,583 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 20:16:11,587 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 20:16:11,591 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 20:16:11,593 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 20:16:11,598 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 20:16:11,605 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 20:16:11,605 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 20:16:11,613 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 20:16:11,629 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 20:16:11,637 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 20:16:11,644 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 20:16:11,649 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 20:16:11,653 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 20:16:11,656 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 20:16:11,658 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 20:16:11,661 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 20:16:11,664 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 20:16:11,667 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 20:16:11,683 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 20:16:11,687 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 20:16:11,689 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 20:16:11,692 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 20:16:11,694 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 20:16:11,695 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 20:16:49,684 INFO hermes_cli.left_core_migration: GitHub Copilot plugin install failed recently for /home/graceyudha/.hermes/profiles/personal; retrying later or on `hermes update`
+2026-11-04 20:29:41,436 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 20:29:41,439 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 20:29:41,441 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 20:29:41,514 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 20:29:41,517 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 20:29:41,519 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 20:29:41,522 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 20:29:41,525 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 20:29:41,528 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 20:29:41,531 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 20:29:41,534 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 20:29:41,535 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 20:29:41,539 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 20:29:41,547 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 20:29:41,550 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 20:29:41,552 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 20:29:41,555 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 20:29:41,558 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 20:29:41,561 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 20:29:41,563 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 20:29:41,566 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 20:29:41,569 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 20:29:41,572 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 20:29:41,576 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 20:29:41,578 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 20:29:41,581 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 20:29:41,583 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 20:29:41,586 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 20:29:41,587 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 20:29:56,648 INFO hermes_cli.left_core_migration: GitHub Copilot plugin install failed recently for /home/graceyudha/.hermes/profiles/personal; retrying later or on `hermes update`
+2026-11-04 20:50:05,534 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 20:50:05,537 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 20:50:05,539 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 20:50:05,611 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 20:50:05,613 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 20:50:05,616 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 20:50:05,619 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 20:50:05,622 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 20:50:05,625 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 20:50:05,628 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 20:50:05,632 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 20:50:05,632 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 20:50:05,635 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 20:50:05,643 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 20:50:05,647 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 20:50:05,650 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 20:50:05,653 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 20:50:05,656 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 20:50:05,659 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 20:50:05,662 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 20:50:05,664 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 20:50:05,667 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 20:50:05,670 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 20:50:05,674 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 20:50:05,677 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 20:50:05,681 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 20:50:05,685 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 20:50:05,688 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 20:50:05,689 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 20:50:16,817 INFO hermes_cli.left_core_migration: GitHub Copilot plugin install failed recently for /home/graceyudha/.hermes/profiles/personal; retrying later or on `hermes update`
+2026-11-04 21:06:36,626 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 21:06:36,629 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 21:06:36,632 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 21:06:36,707 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 21:06:36,710 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 21:06:36,712 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 21:06:36,715 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 21:06:36,719 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 21:06:36,722 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 21:06:36,725 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 21:06:36,729 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 21:06:36,729 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 21:06:36,734 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 21:06:36,743 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 21:06:36,746 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 21:06:36,749 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 21:06:36,752 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 21:06:36,755 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 21:06:36,758 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 21:06:36,761 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 21:06:36,763 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 21:06:36,766 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 21:06:36,770 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 21:06:36,773 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 21:06:36,775 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 21:06:36,778 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 21:06:36,781 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 21:06:36,785 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 21:06:36,785 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 21:06:52,889 INFO hermes_cli.left_core_migration: GitHub Copilot plugin install failed recently for /home/graceyudha/.hermes/profiles/personal; retrying later or on `hermes update`
+2026-11-04 21:15:47,456 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-04 21:15:47,460 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-04 21:15:47,463 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-04 21:15:47,535 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-04 21:15:47,537 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-04 21:15:47,542 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-04 21:15:47,545 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-04 21:15:47,548 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-04 21:15:47,551 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-04 21:15:47,554 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-04 21:15:47,558 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-04 21:15:47,558 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-04 21:15:47,560 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-04 21:15:47,569 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-04 21:15:47,572 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-04 21:15:47,575 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-04 21:15:47,578 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-04 21:15:47,581 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-04 21:15:47,584 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-04 21:15:47,587 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-04 21:15:47,590 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-04 21:15:47,593 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-04 21:15:47,597 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-04 21:15:47,599 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-04 21:15:47,602 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-04 21:15:47,605 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-04 21:15:47,608 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-04 21:15:47,611 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-04 21:15:47,612 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-04 21:15:59,100 INFO hermes_cli.left_core_migration: GitHub Copilot plugin install failed recently for /home/graceyudha/.hermes/profiles/personal; retrying later or on `hermes update`
+2026-11-09 01:38:46,788 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-09 01:38:46,792 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-09 01:38:46,794 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-09 01:38:46,865 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-09 01:38:46,868 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-09 01:38:46,871 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-09 01:38:46,875 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-09 01:38:46,879 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-09 01:38:46,884 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-09 01:38:46,887 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-09 01:38:46,890 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-09 01:38:46,890 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-09 01:38:46,894 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-09 01:38:46,903 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-09 01:38:46,906 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-09 01:38:46,909 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-09 01:38:46,912 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-09 01:38:46,915 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-09 01:38:46,918 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-09 01:38:46,921 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-09 01:38:46,924 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-09 01:38:46,927 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-09 01:38:46,931 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-09 01:38:46,936 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-09 01:38:46,940 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-09 01:38:46,944 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-09 01:38:46,948 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-09 01:38:46,951 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-09 01:38:46,951 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-09 01:39:41,522 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-11-09 01:39:41,910 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-11-10 21:42:30,983 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-10 21:42:30,989 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-10 21:42:30,991 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-10 21:42:31,078 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-10 21:42:31,080 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-10 21:42:31,083 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-10 21:42:31,086 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-10 21:42:31,089 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-10 21:42:31,093 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-10 21:42:31,095 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-10 21:42:31,099 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-10 21:42:31,099 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-10 21:42:31,103 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-10 21:42:31,111 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-10 21:42:31,115 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-10 21:42:31,119 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-10 21:42:31,122 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-10 21:42:31,125 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-10 21:42:31,128 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-10 21:42:31,132 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-10 21:42:31,134 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-10 21:42:31,137 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-10 21:42:31,140 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-10 21:42:31,142 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-10 21:42:31,145 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-10 21:42:31,148 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-10 21:42:31,151 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-10 21:42:31,154 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-10 21:42:31,155 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-10 21:42:56,835 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-11-10 21:42:57,359 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-11-16 00:01:22,490 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-11-16 00:01:22,494 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-11-16 00:01:22,496 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-11-16 00:01:22,569 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-11-16 00:01:22,572 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-11-16 00:01:22,575 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-11-16 00:01:22,578 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-11-16 00:01:22,581 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-11-16 00:01:22,587 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-11-16 00:01:22,590 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-11-16 00:01:22,594 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-11-16 00:01:22,594 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-11-16 00:01:22,599 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-11-16 00:01:22,608 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-11-16 00:01:22,611 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-11-16 00:01:22,614 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-11-16 00:01:22,617 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-11-16 00:01:22,620 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-11-16 00:01:22,623 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-11-16 00:01:22,625 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-11-16 00:01:22,629 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-11-16 00:01:22,632 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-11-16 00:01:22,635 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-11-16 00:01:22,637 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-11-16 00:01:22,640 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-11-16 00:01:22,643 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-11-16 00:01:22,646 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-11-16 00:01:22,650 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-11-16 00:01:22,651 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-11-16 00:01:48,961 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-11-16 00:01:49,295 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-11-16 01:01:00,145 INFO gateway.run: curator: curator: auto: no changes; llm: skipped (consolidation off)
+2026-12-08 18:27:43,458 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-08 18:27:43,466 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-08 18:27:43,473 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-08 18:27:43,558 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-08 18:27:43,562 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-08 18:27:43,566 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-08 18:27:43,571 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-08 18:27:43,575 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-08 18:27:43,583 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-08 18:27:43,588 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-08 18:27:43,593 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-08 18:27:43,593 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-08 18:27:43,599 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-08 18:27:43,609 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-08 18:27:43,615 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-08 18:27:43,620 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-08 18:27:43,626 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-08 18:27:43,633 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-08 18:27:43,640 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-08 18:27:43,647 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-08 18:27:43,654 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-08 18:27:43,663 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-08 18:27:43,673 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-08 18:27:43,680 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-08 18:27:43,685 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-08 18:27:43,688 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-08 18:27:43,695 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-08 18:27:43,699 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-08 18:27:43,701 INFO hermes_cli.plugins: Plugin discovery complete: 63 found, 59 enabled
+2026-12-08 18:28:07,982 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-12-08 18:28:08,436 WARNING hermes_cli.left_core_migration: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-12-08 18:35:44,061 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-08 18:35:44,067 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-08 18:35:44,071 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-08 18:35:44,184 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-08 18:35:44,188 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-08 18:35:44,193 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-08 18:35:44,197 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-08 18:35:44,201 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-08 18:35:44,207 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-08 18:35:44,212 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-08 18:35:44,217 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-08 18:35:44,217 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-08 18:35:44,224 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-08 18:35:44,239 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-08 18:35:44,244 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-08 18:35:44,249 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-08 18:35:44,254 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-08 18:35:44,259 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-08 18:35:44,263 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-08 18:35:44,268 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-08 18:35:44,272 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-08 18:35:44,276 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-08 18:35:44,280 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-08 18:35:44,284 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-08 18:35:44,289 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-08 18:35:44,293 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-08 18:35:44,297 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-08 18:35:44,301 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-08 18:35:44,303 INFO hermes_cli.plugins: Plugin discovery complete: 55 found, 53 enabled
+2026-12-08 18:36:19,743 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-12-08 18:36:20,918 WARNING hermes_cli.left_core_migration.migrate: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-12-08 18:37:36,602 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-12-08 18:37:37,674 WARNING hermes_cli.left_core_migration.migrate: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
+2026-12-08 19:35:34,611 INFO gateway.run: curator: curator: auto: no changes; llm: skipped (consolidation off)
+2026-12-09 20:24:00,295 INFO hermes_cli.plugins: Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-09 20:24:00,299 INFO hermes_cli.plugins: Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-09 20:24:00,306 INFO hermes_cli.plugins: Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-09 20:24:00,409 INFO hermes_cli.plugins: Plugin 'default' registered delegation provider: default
+2026-12-09 20:24:00,413 INFO hermes_cli.plugins: Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-09 20:24:00,417 INFO hermes_cli.plugins: Plugin 'fal' registered image_gen provider: fal
+2026-12-09 20:24:00,422 INFO hermes_cli.plugins: Plugin 'krea' registered image_gen provider: krea
+2026-12-09 20:24:00,427 INFO hermes_cli.plugins: Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-09 20:24:00,433 INFO hermes_cli.plugins: Plugin 'openai' registered image_gen provider: openai
+2026-12-09 20:24:00,439 INFO hermes_cli.plugins: Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-09 20:24:00,445 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-09 20:24:00,445 INFO hermes_cli.plugins: Plugin 'openrouter' registered image_gen provider: nous
+2026-12-09 20:24:00,452 INFO hermes_cli.plugins: Plugin 'xai' registered image_gen provider: xai
+2026-12-09 20:24:00,468 INFO hermes_cli.plugins: Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-09 20:24:00,473 INFO hermes_cli.plugins: Plugin 'fal' registered video_gen provider: fal
+2026-12-09 20:24:00,478 INFO hermes_cli.plugins: Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-09 20:24:00,483 INFO hermes_cli.plugins: Plugin 'xai' registered video_gen provider: xai
+2026-12-09 20:24:00,489 INFO hermes_cli.plugins: Plugin 'web-brave-free' registered web provider: brave-free
+2026-12-09 20:24:00,495 INFO hermes_cli.plugins: Plugin 'web-ddgs' registered web provider: ddgs
+2026-12-09 20:24:00,499 INFO hermes_cli.plugins: Plugin 'web-exa' registered web provider: exa
+2026-12-09 20:24:00,503 INFO hermes_cli.plugins: Plugin 'web-firecrawl' registered web provider: firecrawl
+2026-12-09 20:24:00,507 INFO hermes_cli.plugins: Plugin 'web-keenable' registered web provider: keenable
+2026-12-09 20:24:00,511 INFO hermes_cli.plugins: Plugin 'web-openai-native' registered web provider: openai-native
+2026-12-09 20:24:00,516 INFO hermes_cli.plugins: Plugin 'web-parallel' registered web provider: parallel
+2026-12-09 20:24:00,519 INFO hermes_cli.plugins: Plugin 'web-perplexity' registered web provider: perplexity
+2026-12-09 20:24:00,523 INFO hermes_cli.plugins: Plugin 'web-searxng' registered web provider: searxng
+2026-12-09 20:24:00,527 INFO hermes_cli.plugins: Plugin 'web-tavily' registered web provider: tavily
+2026-12-09 20:24:00,530 INFO hermes_cli.plugins: Plugin 'web-xai' registered web provider: xai
+2026-12-09 20:24:00,531 INFO hermes_cli.plugins: Plugin discovery complete: 55 found, 53 enabled
+2026-12-09 20:24:23,201 INFO hermes_cli.plugins_cmd: plugin scan passed for github-copilot: Allowed (clean scan)
+2026-12-09 20:24:24,353 WARNING hermes_cli.left_core_migration.migrate: ⚠ GitHub Copilot moved out of core and its 'github-copilot' plugin could not be installed automatically: Plugin 'github-copilot' was not published: plugin publication paths escape or overlap their home. Run `hermes -p personal plugins install github-copilot`. This profile's Copilot login came from `gh auth token` or the GitHub/Copilot CLI, which the plugin no longer reads: run `hermes auth add copilot` to sign in.
