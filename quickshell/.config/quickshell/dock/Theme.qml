@@ -54,4 +54,14 @@ Singleton {
     readonly property int menuPadding: 6
     readonly property int menuItemHeight: 32
     readonly property int menuItemRadius: 5
+
+    // System tray
+    readonly property int trayIconSize: 22
+    readonly property int traySpacing: 8
+    readonly property real trayHoverScale: 1.20
+
+    // Separator
+    readonly property int separatorWidth: 1
+    readonly property int separatorHeight: 28
+    readonly property color separatorColor: "#444a73"
 }

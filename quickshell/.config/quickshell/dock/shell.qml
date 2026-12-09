@@ -1,3 +1,6 @@
+//@ pragma UseQApplication
+//@ pragma IconTheme Vimix-White-dark
+
 import QtQuick
 import Quickshell
 

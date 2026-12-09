@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "services"
+import "components"
 
 PanelWindow {
     id: root
@@ -199,6 +200,12 @@ PanelWindow {
                         }
                     }
                 }
+
+                TraySection {
+                        onMenuStateChanged: function(opened) {
+                            root.menuOpen = opened
+                        }
+                    }
             }
         }
     }

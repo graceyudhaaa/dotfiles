@@ -14,6 +14,8 @@ Singleton {
         hideMode !== "never"
     readonly property bool magnification: true
 
+    readonly property bool showSystemTray: true
+
     readonly property var pinnedApps: [
         "zen",
         "kitty",

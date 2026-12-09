@@ -68,7 +68,7 @@ Item {
 
         // Last resort
         return Quickshell.iconPath(
-            "application-x-executable"
+            "application-x-executable", true
         )
     }
 
