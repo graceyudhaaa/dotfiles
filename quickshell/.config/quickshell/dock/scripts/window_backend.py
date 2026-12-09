@@ -1,0 +1,213 @@
+import sys
+import json
+import gi
+
+gi.require_version("Gtk", "3.0")
+gi.require_version("Wnck", "3.0")
+gi.require_version("GdkX11", "3.0")
+
+from gi.repository import Gtk, Gdk, GdkX11, Wnck, GLib
+
+
+class WindowBackend:
+    def __init__(self):
+        Gtk.init([])
+
+        Wnck.set_client_type(Wnck.ClientType.PAGER)
+
+        self.screen = Wnck.Screen.get_default()
+
+        if self.screen is None:
+            raise RuntimeError("Cannot access X11 screen")
+
+        self.screen.force_update()
+
+        self.watched = {}
+        self.pending_update = False
+
+        self.screen.connect(
+            "window-opened", self.on_window_opened
+        )
+        self.screen.connect(
+            "window-closed", self.on_window_closed
+        )
+        self.screen.connect(
+            "active-window-changed", self.on_changed
+        )
+        self.screen.connect(
+            "active-workspace-changed", self.on_changed
+        )
+
+        for window in self.screen.get_windows():
+            self.watch_window(window)
+
+        GLib.io_add_watch(
+            sys.stdin,
+            GLib.IO_IN | GLib.IO_HUP | GLib.IO_ERR,
+            self.on_command,
+        )
+
+        self.publish()
+
+    def timestamp(self):
+        root = Gdk.get_default_root_window()
+        return GdkX11.x11_get_server_time(root)
+
+    def watch_window(self, window):
+        xid = window.get_xid()
+
+        if xid in self.watched:
+            return
+
+        handlers = [
+            window.connect("name-changed", self.on_changed),
+            window.connect("state-changed", self.on_changed),
+            window.connect("workspace-changed", self.on_changed),
+            window.connect("class-changed", self.on_changed),
+        ]
+
+        self.watched[xid] = handlers
+
+    def on_window_opened(self, screen, window):
+        self.watch_window(window)
+        self.schedule_update()
+
+    def on_window_closed(self, screen, window):
+        for handler in self.watched.pop(window.get_xid(), []):
+            window.disconnect(handler)
+
+        self.schedule_update()
+
+    def on_changed(self, *args):
+        self.schedule_update()
+
+    def schedule_update(self):
+        if not self.pending_update:
+            self.pending_update = True
+            GLib.idle_add(self.publish)
+
+    def publish(self):
+        self.pending_update = False
+
+        active = self.screen.get_active_window()
+        windows = []
+
+        for window in self.screen.get_windows():
+            if window.is_skip_tasklist():
+                continue
+
+            if window.get_window_type() not in (
+                Wnck.WindowType.NORMAL,
+                Wnck.WindowType.DIALOG,
+            ):
+                continue
+
+            workspace = window.get_workspace()
+
+            windows.append({
+                "id": hex(window.get_xid()),
+                "title": window.get_name(),
+                "windowClass": (
+                    window.get_class_group_name() or ""
+                ),
+                "instance": (
+                    window.get_class_instance_name() or ""
+                ),
+                "workspace": (
+                    workspace.get_number()
+                    if workspace else -1
+                ),
+                "minimized": window.is_minimized(),
+                "active": window.is_active(),
+            })
+
+        message = {
+            "type": "windows",
+            "activeWindow": (
+                hex(active.get_xid()) if active else ""
+            ),
+            "windows": windows,
+        }
+
+        print(json.dumps(message), flush=True)
+
+        return False
+
+    def find_window(self, window_id):
+        xid = int(str(window_id), 0)
+
+        return next(
+            (
+                window
+                for window in self.screen.get_windows()
+                if window.get_xid() == xid
+            ),
+            None,
+        )
+
+    def focus(self, window):
+        timestamp = self.timestamp()
+        workspace = window.get_workspace()
+        active_workspace = self.screen.get_active_workspace()
+
+        if workspace is not None:
+            if (
+                active_workspace is None
+                or workspace.get_number() != active_workspace.get_number()
+            ):
+                workspace.activate(timestamp)
+
+        if window.is_minimized():
+            window.unminimize(timestamp)
+
+        window.activate(timestamp)
+
+    def execute(self, command):
+        action = command.get("action")
+
+        if action == "refresh":
+            self.screen.force_update()
+            self.publish()
+            return
+
+        window = self.find_window(command["id"])
+
+        if window is None:
+            return
+
+        if action == "focus":
+            self.focus(window)
+
+        elif action == "minimize":
+            window.minimize()
+
+        elif action == "toggle":
+            if window.is_minimized() or not window.is_active():
+                self.focus(window)
+            else:
+                window.minimize()
+
+        elif action == "close":
+            window.close(self.timestamp())
+
+    def on_command(self, source, condition):
+        if condition & GLib.IO_IN:
+            line = sys.stdin.readline()
+
+            if line:
+                try:
+                    self.execute(json.loads(line))
+                except Exception as error:
+                    print(error, file=sys.stderr, flush=True)
+
+                return True
+
+        Gtk.main_quit()
+        return False
+
+    def run(self):
+        Gtk.main()
+
+
+if __name__ == "__main__":
+    WindowBackend().run()
