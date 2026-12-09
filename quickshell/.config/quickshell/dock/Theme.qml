@@ -10,12 +10,12 @@ Singleton {
     readonly property color primaryColor: "#82aaff"
 
     // Dimensions
-    readonly property int dockHeight: 45
+    readonly property int dockHeight: 40
     readonly property int iconSize: 30
     readonly property int radius: 14
     readonly property int spacing: 8
     readonly property int padding: 12
-    readonly property int bottomMargin: 5
+    readonly property int bottomMargin: 1
 
     // Animation
     readonly property int animationDuration: 180
