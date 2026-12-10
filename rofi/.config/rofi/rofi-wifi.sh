@@ -10,6 +10,83 @@ LOG_FILE="/tmp/rofi-wifi.log"
 DEBUG_LOG="/tmp/rofi-wifi-debug.log"
 NOTIFY_ICON="network-wireless"
 
+# Give every WiFi menu a consistent, readable Tokyo Night dialog layout.
+WIFI_THEME='
+    window {
+        width: 860px;
+        location: center;
+        anchor: center;
+        background-color: #222436;
+        border: 1px;
+        border-color: #444a73;
+        border-radius: 14px;
+        padding: 20px;
+    }
+    mainbox {
+        children: [ inputbar, message, listview ];
+        background-color: #222436;
+        spacing: 12px;
+    }
+    inputbar {
+        background-color: #2f334d;
+        border-radius: 8px;
+        padding: 12px 16px;
+    }
+    prompt {
+        background-color: transparent;
+        text-color: #82aaff;
+        font: "JetBrainsMono Nerd Font 13";
+    }
+    entry {
+        background-color: transparent;
+        text-color: #c8d3f5;
+    }
+    message {
+        background-color: #2f334d;
+        border-radius: 8px;
+        padding: 10px 14px;
+        text-color: #828bb8;
+    }
+    message-text {
+        background-color: transparent;
+        horizontal-align: 0.0;
+    }
+    textbox {
+        background-color: transparent;
+        text-color: #828bb8;
+    }
+    listview {
+        layout: vertical;
+        background-color: #222436;
+        columns: 3;
+        lines: 7;
+        spacing: 5px;
+        padding: 4px;
+        fixed-height: true;
+        dynamic: true;
+    }
+    element {
+        background-color: transparent;
+        padding: 9px 12px;
+        border-radius: 8px;
+        text-color: #c8d3f5;
+    }
+    element-text {
+        background-color: transparent;
+        horizontal-align: 0.0;
+        vertical-align: 0.5;
+    }
+    element-icon { background-color: transparent; }
+    element selected.normal {
+        background-color: #343b58;
+        text-color: #c8d3f5;
+    }
+    element normal.active {
+        background-color: #343b58;
+        text-color: #c8d3f5;
+    }
+'
+
 # Enable debug via --debug flag
 for arg in "$@"; do
     case "$arg" in
@@ -120,7 +197,8 @@ notify() {
 rofi_menu() {
     log_debug "rofi_menu called with args: $*"
     local result
-    result=$(rofi -dmenu -theme "$ROFI_THEME" "$@")
+    # Apply the shared style first; individual screens may override its grid or size.
+    result=$(rofi -dmenu -theme "$ROFI_THEME" -theme-str "$WIFI_THEME" "$@")
     local exit_code=$?
     if [ $exit_code -ne 0 ] || [ -z "$result" ]; then
         log_debug "rofi_menu: user cancelled or empty selection (exit=$exit_code)"
@@ -133,7 +211,7 @@ rofi_menu() {
 
 rofi_msg() {
     log_debug "rofi_msg: $1"
-    rofi -theme "$ROFI_THEME" -e "$1"
+    rofi -theme "$ROFI_THEME" -theme-str "$WIFI_THEME" -e "$1"
 }
 
 get_current_ssid() {
@@ -1249,7 +1327,8 @@ while true; do
     SELECTION=$(printf "%s\n%s" \
         "$(printf "  Rescan\n  Hidden Network\n  Enterprise Network (802.1X)\n  Saved Networks\n  Hotspot\n  Diagnostics\n  Disable WiFi")" \
         "$LIST" \
-        | rofi_menu -p "󰤯 Select WiFi" -mesg "$HEADER")
+        | rofi_menu -p "󰤯 Select WiFi" -mesg "$HEADER" \
+            -theme-str 'window { width: 1100px; } listview { columns: 1; lines: 14; }')
     [ -z "$SELECTION" ] && { log_info "No selection, exiting"; exit 0; }
 
     log_info "Selection: '$SELECTION'"

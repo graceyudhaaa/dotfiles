@@ -1,0 +1,118 @@
+configuration {
+    show-icons: true;
+    drun-display-format: "{name}";
+}
+
+* {
+    background-color: #222436;
+    text-color: #c8d3f5;
+}
+
+window {
+    width: 760px;
+    location: center;
+    anchor: center;
+    transparency: "real";
+    background-color: #222436;
+    border: 1px;
+    border-color: #444a73;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+mainbox {
+    children: [ inputbar, listview, sidebar ];
+    spacing: 14px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    background-color: #2f334d;
+    border-radius: 10px;
+    padding: 13px 16px;
+    spacing: 10px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: #82aaff;
+    font: "JetBrainsMono Nerd Font 13";
+}
+
+entry {
+    background-color: transparent;
+    text-color: #c8d3f5;
+    font: "JetBrainsMono Nerd Font 13";
+}
+
+listview {
+    layout: vertical;
+    columns: 3;
+    lines: 4;
+    spacing: 10px;
+    padding: 4px;
+    fixed-columns: true;
+    fixed-height: true;
+    dynamic: true;
+}
+
+element {
+    orientation: vertical;
+    children: [ element-icon, element-text ];
+    width: 210px;
+    height: 120px;
+    spacing: 10px;
+    padding: 12px 10px;
+    border-radius: 12px;
+    background-color: transparent;
+    text-color: #c8d3f5;
+}
+
+element-icon {
+    size: 48px;
+    horizontal-align: 0.5;
+    margin: 0px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+element-icon, element-text {
+    background-color: transparent;
+}
+
+element selected.normal {
+    background-color: #343b58;
+    border: 2px;
+    border-color: #7dcfff;
+    text-color: #c8d3f5;
+}
+
+element normal.active {
+    background-color: #2f334d;
+    text-color: #c8d3f5;
+}
+
+sidebar {
+    border: 0px;
+    background-color: transparent;
+    spacing: 8px;
+}
+
+button {
+    padding: 7px 12px;
+    border-radius: 8px;
+    text-color: #828bb8;
+}
+
+button selected.normal {
+    background-color: #343b58;
+    text-color: #82aaff;
+}
+
+scrollbar {
+    enabled: false;
+}

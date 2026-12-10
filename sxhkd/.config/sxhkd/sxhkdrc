@@ -8,7 +8,7 @@ ctrl + alt + t
 
 # open rofi
 ctrl + space
-  rofi -modi drun,run,window,ssh -show drun -theme ~/.config/rofi/themes/tokyonight.rasi
+  rofi -modi drun,run,window,ssh -show drun -theme ~/.config/rofi/themes/app-launcher.rasi
 
 # open file manager
 ctrl + alt + f
