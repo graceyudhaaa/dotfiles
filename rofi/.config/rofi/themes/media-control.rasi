@@ -1,0 +1,124 @@
+configuration {
+    show-icons: true;
+}
+
+* {
+    background-color: #222436;
+    text-color: #c8d3f5;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    width: 760px;
+    location: center;
+    anchor: center;
+    background-color: #222436;
+    border: 1px;
+    border-color: #444a73;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+mainbox {
+    orientation: vertical;
+    children: [ media-row ];
+    background-color: #222436;
+}
+
+media-row {
+    orientation: horizontal;
+    children: [ coverbox, detailbox ];
+    spacing: 18px;
+}
+
+coverbox {
+    orientation: vertical;
+    children: [ coverimage ];
+    width: 250px;
+    height: 298px;
+    padding: 24px 0px;
+    vertical-align: 0.5;
+    background-color: #2f334d;
+    border: 1px;
+    border-color: #444a73;
+    border-radius: 10px;
+}
+
+coverimage {
+    width: 250px;
+    height: 250px;
+    background-color: transparent;
+}
+
+detailbox {
+    orientation: vertical;
+    children: [ message, listview ];
+    width: 420px;
+    spacing: 12px;
+}
+
+message {
+    width: 420px;
+    height: 110px;
+    background-color: transparent;
+    padding: 8px 4px;
+    text-color: #c8d3f5;
+}
+
+message-text, textbox {
+    background-color: transparent;
+    text-color: #c8d3f5;
+    font: "JetBrainsMono Nerd Font 13";
+    vertical-align: 0.5;
+    markup: true;
+}
+
+listview {
+    width: 420px;
+    height: 190px;
+    background-color: transparent;
+    columns: 3;
+    lines: 2;
+    spacing: 8px;
+    padding: 0px;
+    fixed-columns: true;
+    fixed-height: true;
+    dynamic: true;
+}
+
+element {
+    orientation: vertical;
+    children: [ element-icon, element-text ];
+    width: 128px;
+    height: 88px;
+    spacing: 6px;
+    padding: 8px 5px;
+    border-radius: 8px;
+    background-color: #2f334d;
+    text-color: #c8d3f5;
+}
+
+element-icon {
+    size: 24px;
+    horizontal-align: 0.5;
+    background-color: transparent;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element selected.normal {
+    background-color: #444a73;
+    border: 1px;
+    border-color: #7dcfff;
+    text-color: #ffffff;
+}
+
+element normal.active {
+    background-color: #343b58;
+    text-color: #c8d3f5;
+}
