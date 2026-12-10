@@ -1,38 +1,70 @@
-#!/bin/bash
-# filepath: ~/.config/polybar/autohide_on_fullscreen.sh
+#!/usr/bin/env bash
 
-BAR_NAME="main"
-CHECK_INTERVAL=0.5
+export LC_ALL=C
 
-was_fullscreen=0
+state_watcher=""
+previous_state=""
 
-while true; do
-    # Get the currently active window ID
-    active_win=$(xprop -root _NET_ACTIVE_WINDOW | awk -F' ' '{print $5}')
-    # Remove "0x" prefix if present
-    active_win=${active_win#0x}
-    # If no active window, treat as not fullscreen
-    if [ -z "$active_win" ]; then
-        is_fullscreen=0
-    else
-        # Check if the active window is Polybar
-        if xprop -id "0x$active_win" WM_CLASS 2>/dev/null | grep -qi "Polybar"; then
-            is_fullscreen=0
-        # Check if the active window is fullscreen
-        elif xprop -id "0x$active_win" _NET_WM_STATE 2>/dev/null | grep -q "_NET_WM_STATE_FULLSCREEN"; then
-            is_fullscreen=1
+set_bar_state() {
+    local state="$1"
+
+    [[ "$state" == "$previous_state" ]] && return
+
+    if polybar-msg cmd "$state" >/dev/null 2>&1; then
+        previous_state="$state"
+    fi
+}
+
+stop_watcher() {
+    if [[ -n "$state_watcher" ]]; then
+        kill "$state_watcher" 2>/dev/null
+        wait "$state_watcher" 2>/dev/null
+        state_watcher=""
+    fi
+}
+
+cleanup() {
+    stop_watcher
+    polybar-msg cmd show >/dev/null 2>&1
+}
+
+trap cleanup EXIT
+trap 'exit 0' INT TERM
+
+watch_window() {
+    local window="$1"
+
+    # Watch changes to the window's fullscreen state.
+    while IFS= read -r line; do
+        if [[ "$line" == *"_NET_WM_STATE_FULLSCREEN"* ]]; then
+            set_bar_state hide
         else
-            is_fullscreen=0
+            set_bar_state show
         fi
+    done < <(
+        stdbuf -oL xprop -spy -id "$window" \
+            _NET_WM_STATE 2>/dev/null
+    )
+}
+
+# Watch for changes to the active window.
+while IFS= read -r line; do
+    stop_watcher
+
+    if [[ "$line" =~ (0x[0-9a-fA-F]+) ]]; then
+        window="${BASH_REMATCH[1]}"
+    else
+        window=""
     fi
 
-    if [ "$is_fullscreen" -eq 1 ] && [ "$was_fullscreen" -eq 0 ]; then
-        pkill polybar
-        was_fullscreen=1
-    elif [ "$is_fullscreen" -eq 0 ] && [ "$was_fullscreen" -eq 1 ]; then
-        polybar "$BAR_NAME" &
-        was_fullscreen=0
+    if [[ -z "$window" || "$window" == "0x0" ]]; then
+        polybar-msg cmd show >/dev/null 2>&1
+        continue
     fi
 
-    sleep "$CHECK_INTERVAL"
-done
+    watch_window "$window" &
+    state_watcher=$!
+
+done < <(
+    stdbuf -oL xprop -root -spy _NET_ACTIVE_WINDOW
+)
