@@ -44,6 +44,14 @@ Item {
         DesktopEntries.byId(appId)
         ?? DesktopEntries.heuristicLookup(appId)
 
+    Component.onCompleted: {
+        console.info(
+            "Dock item:", appId,
+            "resolved entry:", app ? app.id : "<unresolved>",
+            "icon:", iconSource
+        )
+    }
+
     readonly property var appWindows:
         WindowService.windowsForApp(appId)
 
@@ -170,14 +178,12 @@ Item {
             ? Quickshell.iconPath("application-x-executable", true)
             : root.iconSource
 
-        onSourceChanged: {
-            if (source !== Quickshell.iconPath("application-x-executable", true))
-                usingFallbackIcon = false
-        }
-
         onStatusChanged: {
-            if (status === Image.Error && !usingFallbackIcon)
-                usingFallbackIcon = true
+            if (status === Image.Error) {
+                console.warn("Dock icon failed to load:", root.appId, source)
+                if (!usingFallbackIcon)
+                    usingFallbackIcon = true
+            }
         }
 
         scale: root.dragging && Config.magnification
